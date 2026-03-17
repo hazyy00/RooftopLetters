@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Silkscreen', monospace;
+}
+
+#canvas-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#scene {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+#title {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c8c0b0;
+  font-family: 'Silkscreen', monospace;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Writer textarea */
+#writer-textarea {
+  position: fixed;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #2a2535;
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  resize: none;
+  padding: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  overflow: hidden;
+}
+
+#writer-textarea.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#writer-textarea::placeholder {
+  color: #a09888;
+}
+
+/* Writer buttons */
+#writer-buttons {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#writer-buttons.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#writer-buttons button {
+  background: #2a2a3a;
+  color: #c8c0b0;
+  border: 2px solid #4a4a5a;
+  font-family: 'Silkscreen', monospace;
+  font-size: 16px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 4px;
+}
+
+#writer-buttons button:hover {
+  background: #3a3a4a;
+}
+
+/* Reader overlay */
+#reader-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+#reader-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#reader-text {
+  position: fixed;
+  color: #2a2535;
+  font-family: 'Silkscreen', monospace;
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-y: auto;
+  word-wrap: break-word;
+  padding: 2px;
+}
+
+#btn-dismiss {
+  position: fixed;
+  background: transparent;
+  color: #8a8278;
+  border: none;
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+#btn-dismiss:hover {
+  color: #c8c0b0;
+}
+
+/* Status text */
+#status-text {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8a8278;
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  text-align: center;
+}
+
+#status-text.visible {
+  opacity: 1;
+}

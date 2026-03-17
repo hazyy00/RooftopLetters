@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooftop Letters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/client/style.css" />
+</head>
+<body>
+  <div id="canvas-wrap">
+    <canvas id="scene" width="480" height="270"></canvas>
+  </div>
+
+  <h1 id="title">ROOFTOP LETTERS</h1>
+
+  <textarea id="writer-textarea" placeholder="write something to a stranger..." maxlength="500"></textarea>
+
+  <div id="writer-buttons">
+    <button id="btn-release">Send</button>
+    <button id="btn-letgo">Throw away</button>
+  </div>
+
+  <div id="reader-overlay">
+    <div id="reader-text"></div>
+    <button id="btn-dismiss">let it go...</button>
+  </div>
+
+  <div id="status-text"></div>
+
+  <script type="module" src="/src/client/main.ts"></script>
+</body>
+</html>
